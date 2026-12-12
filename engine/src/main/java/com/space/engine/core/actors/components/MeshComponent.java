@@ -3,12 +3,22 @@ package com.space.engine.core.actors.components;
 public class MeshComponent extends ActorComponent {
     public final float[] vertices;
     public final float[] normals;
+    public final float[] uvs;
 
     public final int[] indices;
 
     public MeshComponent(float[] vertices, int[] indices) {
         this.vertices = vertices;
         this.indices  = indices;
+        this.uvs = new float[0];
+
+        this.normals = calculateTriangleNormals(vertices, indices);
+    }
+
+    public MeshComponent(float[] vertices, int[] indices, float[] uvs) {
+        this.vertices = vertices;
+        this.indices  = indices;
+        this.uvs = uvs;
 
         this.normals = calculateTriangleNormals(vertices, indices);
     }

@@ -229,7 +229,7 @@ public class AsciiRendererV3 {
                         if (pz > depthBuffer[bufferIdx]) {
                             depthBuffer[bufferIdx] = pz;
                             frameBuffer[bufferIdx] = ch;
-                            colorBuffer[bufferIdx] = material.albedo.pack();
+                            colorBuffer[bufferIdx] = material.albedo.sample(x, y);
                         }
                     }
                 }

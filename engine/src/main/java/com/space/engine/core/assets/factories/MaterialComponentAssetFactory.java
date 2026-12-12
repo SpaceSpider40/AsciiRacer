@@ -9,7 +9,7 @@ public class MaterialComponentAssetFactory implements AssetFactory<MaterialData,
     @Override
     public MaterialComponent construct(MaterialData data, AssetContext context) {
         var mat = new MaterialComponent();
-        mat.albedo.set(data.getAlbedo());
+        mat.albedo.set(data.getAlbedo().pack());
         return mat;
     }
 
