@@ -68,11 +68,10 @@ public final class Input {
         var term = TerminalWindow.get().getTerminal();
 
         term.enterRawMode();
-
-        reader = term.reader();
-
         term.writer().print("\033[>27u");
         term.writer().flush();
+
+        reader = term.reader();
 
         poolingThread.start();
     }
@@ -120,17 +119,25 @@ public final class Input {
 
         final StringBuilder sb = new StringBuilder();
 
-        while (Thread.currentThread().isAlive()) {
+        while (!Thread.currentThread().isInterrupted()) {
             try {
 
                 int first = reader.read();
 
+                if (first < 0) continue;
+
                 sb.append((char) first);
 
-                Thread.sleep(1); //waits 1ms to allow for kitty to write input events
+                if (first == '\033') {
+                    while (true){
+                        int next = reader.read(10);
 
-                while (reader.available() > 0) {
-                    sb.append((char) reader.read());
+                        if (next < 0) break;
+
+                        sb.append((char) next);
+
+                        if (next == 'u') break;
+                    }
                 }
 
                 String[] sequences = sb.toString().split("(?=\033)");
@@ -144,7 +151,7 @@ public final class Input {
 
                 sb.setLength(0);
 
-            } catch (IOException | InterruptedException e) {
+            } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
